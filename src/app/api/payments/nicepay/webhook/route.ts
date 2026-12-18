@@ -135,8 +135,6 @@ export async function POST(req: Request) {
 
   const billing = getNicepayBillingConfig();
 
-                                                
-                                                 
   if (
     billing.enabled &&
     mid === billing.mid &&
@@ -180,7 +178,6 @@ export async function POST(req: Request) {
       }));
   if (!cancellation) return ack(false);
 
-                                              
   if (billing.enabled && mid === billing.mid) {
     const subscriptionPayment = await prisma.subscriptionPayment.findUnique({
       where: { transactionId: tid },

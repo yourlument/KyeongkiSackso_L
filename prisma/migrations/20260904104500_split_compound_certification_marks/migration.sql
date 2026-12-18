@@ -1,5 +1,3 @@
-                                                                               
-                                                                        
 WITH combined_certifications AS (
   SELECT *
   FROM supplier_certifications
@@ -61,7 +59,6 @@ WHERE regexp_replace(name, '[[:space:]]', '', 'g') IN (
   '여성기업/사회적기업'
 );
 
-                                                                            
 WITH first_approved_names AS (
   SELECT DISTINCT ON (
     cert.supplier_company_id,

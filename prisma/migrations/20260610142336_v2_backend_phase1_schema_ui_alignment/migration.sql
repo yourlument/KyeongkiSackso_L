@@ -1,73 +1,45 @@
-             
 CREATE TYPE "CertificationStatus" AS ENUM ('REVIEWING', 'APPROVED', 'REJECTED');
 
-             
 CREATE TYPE "ProductImageType" AS ENUM ('THUMBNAIL', 'DETAIL');
 
-             
 CREATE TYPE "QuoteRequestKind" AS ENUM ('OPEN_BID', 'DIRECT');
 
-             
 CREATE TYPE "TaxInvoiceStatus" AS ENUM ('NONE', 'REQUESTED', 'ISSUED');
 
-             
 CREATE TYPE "RefundRequestStatus" AS ENUM ('PENDING', 'APPROVED', 'REJECTED');
 
-             
 CREATE TYPE "SubscriptionStatus" AS ENUM ('ACTIVE', 'OVERDUE', 'CANCELLED');
 
-             
 CREATE TYPE "NotificationType" AS ENUM ('QUOTE_RESPONSE', 'BOARD_REPLY', 'INFO_COMMENT', 'QUOTE_AWARDED', 'ORDER_STATUS', 'SYSTEM');
 
-             
 CREATE TYPE "BoardType" AS ENUM ('DEMAND', 'INFO');
 
-             
 CREATE TYPE "PostStatus" AS ENUM ('OPEN', 'CLOSED');
 
-             
 CREATE TYPE "ReactionType" AS ENUM ('LIKE', 'DISLIKE');
 
-             
 CREATE TYPE "NewsType" AS ENUM ('NOTICE', 'EVENT');
 
-             
 CREATE TYPE "NewsStatus" AS ENUM ('PUBLISHED', 'DRAFT', 'ARCHIVED');
 
-             
 CREATE TYPE "Priority" AS ENUM ('URGENT', 'HIGH', 'NORMAL', 'LOW');
-
-            
-                                                      
-                                                                
-                                                               
-                                                               
-            
-
 
 ALTER TYPE "InquiryStatus" ADD VALUE 'IN_PROGRESS';
 ALTER TYPE "InquiryStatus" ADD VALUE 'REJECTED';
 
-            
 ALTER TYPE "OrderStatus" ADD VALUE 'SHIPPING';
 
-            
 ALTER TYPE "QuoteRequestStatus" ADD VALUE 'REVIEWING';
 
-            
 ALTER TYPE "QuoteResponseStatus" ADD VALUE 'UNDER_REVIEW';
 
-                 
 ALTER TABLE "orders" DROP CONSTRAINT "orders_quote_request_id_fkey";
 
-                 
 ALTER TABLE "orders" DROP CONSTRAINT "orders_quote_response_id_fkey";
 
-             
 ALTER TABLE "comments" ADD COLUMN     "likes" INTEGER NOT NULL DEFAULT 0,
 ADD COLUMN     "parent_id" TEXT;
 
-             
 ALTER TABLE "inquiries" ADD COLUMN     "answered_by" TEXT,
 ADD COLUMN     "category" TEXT,
 ADD COLUMN     "contact_email" TEXT,
@@ -76,15 +48,12 @@ ADD COLUMN     "contact_org" TEXT,
 ADD COLUMN     "contact_phone" TEXT,
 ADD COLUMN     "priority" "Priority" NOT NULL DEFAULT 'NORMAL';
 
-             
 ALTER TABLE "notifications" DROP COLUMN "type",
 ADD COLUMN     "type" "NotificationType" NOT NULL DEFAULT 'SYSTEM';
 
-             
 ALTER TABLE "order_items" ADD COLUMN     "product_id" TEXT,
 ADD COLUMN     "supplier_company_id" TEXT;
 
-             
 ALTER TABLE "orders" ADD COLUMN     "buyer_id" TEXT NOT NULL,
 ADD COLUMN     "courier" TEXT,
 ADD COLUMN     "delivered_at" TIMESTAMP(3),
@@ -104,10 +73,8 @@ ADD COLUMN     "tracking_no" TEXT,
 ALTER COLUMN "quote_request_id" DROP NOT NULL,
 ALTER COLUMN "quote_response_id" DROP NOT NULL;
 
-             
 ALTER TABLE "organizations" ADD COLUMN     "phone" TEXT;
 
-             
 ALTER TABLE "posts" ADD COLUMN     "board_type" "BoardType" NOT NULL,
 ADD COLUMN     "dislikes" INTEGER NOT NULL DEFAULT 0,
 ADD COLUMN     "is_published" BOOLEAN NOT NULL DEFAULT true,
@@ -116,17 +83,13 @@ ADD COLUMN     "status" "PostStatus" NOT NULL DEFAULT 'OPEN',
 ADD COLUMN     "video_url" TEXT,
 ADD COLUMN     "views" INTEGER NOT NULL DEFAULT 0;
 
-             
 ALTER TABLE "product_images" ADD COLUMN     "type" "ProductImageType" NOT NULL DEFAULT 'THUMBNAIL';
 
-             
 ALTER TABLE "products" ADD COLUMN     "sales_count" INTEGER NOT NULL DEFAULT 0,
 ADD COLUMN     "view_count" INTEGER NOT NULL DEFAULT 0;
 
-             
 ALTER TABLE "quote_request_items" ADD COLUMN     "unit" TEXT;
 
-             
 ALTER TABLE "quote_requests" ADD COLUMN     "budget" DECIMAL(14,2),
 ADD COLUMN     "budget_tbd" BOOLEAN NOT NULL DEFAULT false,
 ADD COLUMN     "category_id" TEXT,
@@ -145,12 +108,10 @@ ADD COLUMN     "nps_code" TEXT,
 ADD COLUMN     "quote_type" "CategoryItemType",
 ADD COLUMN     "target_supplier_company_id" TEXT;
 
-             
 ALTER TABLE "quote_responses" ADD COLUMN     "delivery_date" TIMESTAMP(3),
 ADD COLUMN     "quote_no" TEXT,
 ADD COLUMN     "spec_summary" TEXT;
 
-             
 ALTER TABLE "reports" ADD COLUMN     "answer" TEXT,
 ADD COLUMN     "answered_at" TIMESTAMP(3),
 ADD COLUMN     "answered_by" TEXT,
@@ -163,13 +124,11 @@ ADD COLUMN     "priority" "Priority" NOT NULL DEFAULT 'NORMAL',
 ADD COLUMN     "title" TEXT,
 ALTER COLUMN "target_id" DROP NOT NULL;
 
-             
 ALTER TABLE "settlements" ADD COLUMN     "fee" DECIMAL(14,2),
 ADD COLUMN     "gross_amount" DECIMAL(14,2),
 ADD COLUMN     "scheduled_payout_date" TIMESTAMP(3),
 ADD COLUMN     "settle_note" TEXT;
 
-             
 ALTER TABLE "supplier_companies" ADD COLUMN     "bank_account_holder" TEXT,
 ADD COLUMN     "bank_account_no" TEXT,
 ADD COLUMN     "bank_name" TEXT,
@@ -183,20 +142,15 @@ ADD COLUMN     "manager_phone" TEXT,
 ADD COLUMN     "manager_position" TEXT,
 ADD COLUMN     "tax_email" TEXT;
 
-             
 ALTER TABLE "user_term_agreements" ADD COLUMN     "revoked_at" TIMESTAMP(3);
 
-             
 ALTER TABLE "users" ADD COLUMN     "deleted_at" TIMESTAMP(3),
 ADD COLUMN     "must_change_password" BOOLEAN NOT NULL DEFAULT false;
 
-            
 DROP TABLE "events";
 
-            
 DROP TABLE "notices";
 
-              
 CREATE TABLE "supplier_certifications" (
     "id" TEXT NOT NULL,
     "supplier_company_id" TEXT NOT NULL,
@@ -212,7 +166,6 @@ CREATE TABLE "supplier_certifications" (
     CONSTRAINT "supplier_certifications_pkey" PRIMARY KEY ("id")
 );
 
-              
 CREATE TABLE "supplier_performances" (
     "id" TEXT NOT NULL,
     "supplier_company_id" TEXT NOT NULL,
@@ -225,7 +178,6 @@ CREATE TABLE "supplier_performances" (
     CONSTRAINT "supplier_performances_pkey" PRIMARY KEY ("id")
 );
 
-              
 CREATE TABLE "supplier_equipments" (
     "id" TEXT NOT NULL,
     "supplier_company_id" TEXT NOT NULL,
@@ -236,7 +188,6 @@ CREATE TABLE "supplier_equipments" (
     CONSTRAINT "supplier_equipments_pkey" PRIMARY KEY ("id")
 );
 
-              
 CREATE TABLE "user_notification_settings" (
     "user_id" TEXT NOT NULL,
     "order_payment" BOOLEAN NOT NULL DEFAULT true,
@@ -248,7 +199,6 @@ CREATE TABLE "user_notification_settings" (
     CONSTRAINT "user_notification_settings_pkey" PRIMARY KEY ("user_id")
 );
 
-              
 CREATE TABLE "reviews" (
     "id" TEXT NOT NULL,
     "product_id" TEXT NOT NULL,
@@ -260,7 +210,6 @@ CREATE TABLE "reviews" (
     CONSTRAINT "reviews_pkey" PRIMARY KEY ("id")
 );
 
-              
 CREATE TABLE "nara_items" (
     "id" TEXT NOT NULL,
     "nps_code" TEXT NOT NULL,
@@ -271,7 +220,6 @@ CREATE TABLE "nara_items" (
     CONSTRAINT "nara_items_pkey" PRIMARY KEY ("id")
 );
 
-              
 CREATE TABLE "quote_response_attachments" (
     "id" TEXT NOT NULL,
     "quote_response_id" TEXT NOT NULL,
@@ -281,7 +229,6 @@ CREATE TABLE "quote_response_attachments" (
     CONSTRAINT "quote_response_attachments_pkey" PRIMARY KEY ("id")
 );
 
-              
 CREATE TABLE "chat_threads" (
     "id" TEXT NOT NULL,
     "quote_request_id" TEXT NOT NULL,
@@ -292,7 +239,6 @@ CREATE TABLE "chat_threads" (
     CONSTRAINT "chat_threads_pkey" PRIMARY KEY ("id")
 );
 
-              
 CREATE TABLE "chat_messages" (
     "id" TEXT NOT NULL,
     "thread_id" TEXT NOT NULL,
@@ -307,7 +253,6 @@ CREATE TABLE "chat_messages" (
     CONSTRAINT "chat_messages_pkey" PRIMARY KEY ("id")
 );
 
-              
 CREATE TABLE "refund_requests" (
     "id" TEXT NOT NULL,
     "order_id" TEXT NOT NULL,
@@ -323,7 +268,6 @@ CREATE TABLE "refund_requests" (
     CONSTRAINT "refund_requests_pkey" PRIMARY KEY ("id")
 );
 
-              
 CREATE TABLE "subscriptions" (
     "id" TEXT NOT NULL,
     "supplier_company_id" TEXT NOT NULL,
@@ -340,7 +284,6 @@ CREATE TABLE "subscriptions" (
     CONSTRAINT "subscriptions_pkey" PRIMARY KEY ("id")
 );
 
-              
 CREATE TABLE "subscription_payments" (
     "id" TEXT NOT NULL,
     "subscription_id" TEXT NOT NULL,
@@ -353,7 +296,6 @@ CREATE TABLE "subscription_payments" (
     CONSTRAINT "subscription_payments_pkey" PRIMARY KEY ("id")
 );
 
-              
 CREATE TABLE "post_attachments" (
     "id" TEXT NOT NULL,
     "post_id" TEXT NOT NULL,
@@ -364,7 +306,6 @@ CREATE TABLE "post_attachments" (
     CONSTRAINT "post_attachments_pkey" PRIMARY KEY ("id")
 );
 
-              
 CREATE TABLE "post_reactions" (
     "id" TEXT NOT NULL,
     "post_id" TEXT NOT NULL,
@@ -375,7 +316,6 @@ CREATE TABLE "post_reactions" (
     CONSTRAINT "post_reactions_pkey" PRIMARY KEY ("id")
 );
 
-              
 CREATE TABLE "comment_reactions" (
     "id" TEXT NOT NULL,
     "comment_id" TEXT NOT NULL,
@@ -386,7 +326,6 @@ CREATE TABLE "comment_reactions" (
     CONSTRAINT "comment_reactions_pkey" PRIMARY KEY ("id")
 );
 
-              
 CREATE TABLE "news" (
     "id" TEXT NOT NULL,
     "type" "NewsType" NOT NULL,
@@ -404,7 +343,6 @@ CREATE TABLE "news" (
     CONSTRAINT "news_pkey" PRIMARY KEY ("id")
 );
 
-              
 CREATE TABLE "news_attachments" (
     "id" TEXT NOT NULL,
     "news_id" TEXT NOT NULL,
@@ -415,174 +353,117 @@ CREATE TABLE "news_attachments" (
     CONSTRAINT "news_attachments_pkey" PRIMARY KEY ("id")
 );
 
-              
 CREATE INDEX "supplier_certifications_supplier_company_id_idx" ON "supplier_certifications"("supplier_company_id");
 
-              
 CREATE INDEX "supplier_certifications_status_idx" ON "supplier_certifications"("status");
 
-              
 CREATE INDEX "supplier_performances_supplier_company_id_idx" ON "supplier_performances"("supplier_company_id");
 
-              
 CREATE INDEX "supplier_equipments_supplier_company_id_idx" ON "supplier_equipments"("supplier_company_id");
 
-              
 CREATE INDEX "reviews_product_id_idx" ON "reviews"("product_id");
 
-              
 CREATE INDEX "reviews_user_id_idx" ON "reviews"("user_id");
 
-              
 CREATE UNIQUE INDEX "nara_items_nps_code_key" ON "nara_items"("nps_code");
 
-              
 CREATE INDEX "quote_response_attachments_quote_response_id_idx" ON "quote_response_attachments"("quote_response_id");
 
-              
 CREATE UNIQUE INDEX "chat_threads_quote_request_id_supplier_company_id_key" ON "chat_threads"("quote_request_id", "supplier_company_id");
 
-              
 CREATE INDEX "chat_messages_thread_id_idx" ON "chat_messages"("thread_id");
 
-              
 CREATE INDEX "refund_requests_status_idx" ON "refund_requests"("status");
 
-              
 CREATE INDEX "refund_requests_order_id_idx" ON "refund_requests"("order_id");
 
-              
 CREATE INDEX "subscriptions_supplier_company_id_idx" ON "subscriptions"("supplier_company_id");
 
-              
 CREATE INDEX "subscriptions_status_idx" ON "subscriptions"("status");
 
-              
 CREATE INDEX "subscription_payments_subscription_id_idx" ON "subscription_payments"("subscription_id");
 
-              
 CREATE INDEX "post_attachments_post_id_idx" ON "post_attachments"("post_id");
 
-              
 CREATE UNIQUE INDEX "post_reactions_post_id_user_id_key" ON "post_reactions"("post_id", "user_id");
 
-              
 CREATE UNIQUE INDEX "comment_reactions_comment_id_user_id_key" ON "comment_reactions"("comment_id", "user_id");
 
-              
 CREATE INDEX "news_type_status_idx" ON "news"("type", "status");
 
-              
 CREATE INDEX "news_attachments_news_id_idx" ON "news_attachments"("news_id");
 
-              
 CREATE INDEX "order_items_product_id_idx" ON "order_items"("product_id");
 
-              
 CREATE UNIQUE INDEX "orders_order_no_key" ON "orders"("order_no");
 
-              
 CREATE INDEX "orders_buyer_id_idx" ON "orders"("buyer_id");
 
-              
 CREATE INDEX "posts_board_type_created_at_idx" ON "posts"("board_type", "created_at");
 
-              
 CREATE INDEX "quote_requests_category_id_idx" ON "quote_requests"("category_id");
 
-              
 CREATE UNIQUE INDEX "quote_responses_quote_no_key" ON "quote_responses"("quote_no");
 
-                
 ALTER TABLE "supplier_companies" ADD CONSTRAINT "supplier_companies_category_id_fkey" FOREIGN KEY ("category_id") REFERENCES "categories"("id") ON DELETE SET NULL ON UPDATE CASCADE;
 
-                
 ALTER TABLE "supplier_certifications" ADD CONSTRAINT "supplier_certifications_supplier_company_id_fkey" FOREIGN KEY ("supplier_company_id") REFERENCES "supplier_companies"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
-                
 ALTER TABLE "supplier_performances" ADD CONSTRAINT "supplier_performances_supplier_company_id_fkey" FOREIGN KEY ("supplier_company_id") REFERENCES "supplier_companies"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
-                
 ALTER TABLE "supplier_equipments" ADD CONSTRAINT "supplier_equipments_supplier_company_id_fkey" FOREIGN KEY ("supplier_company_id") REFERENCES "supplier_companies"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
-                
 ALTER TABLE "user_notification_settings" ADD CONSTRAINT "user_notification_settings_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "users"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
-                
 ALTER TABLE "reviews" ADD CONSTRAINT "reviews_product_id_fkey" FOREIGN KEY ("product_id") REFERENCES "products"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
-                
 ALTER TABLE "reviews" ADD CONSTRAINT "reviews_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "users"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
-                
 ALTER TABLE "quote_requests" ADD CONSTRAINT "quote_requests_target_supplier_company_id_fkey" FOREIGN KEY ("target_supplier_company_id") REFERENCES "supplier_companies"("id") ON DELETE SET NULL ON UPDATE CASCADE;
 
-                
 ALTER TABLE "quote_requests" ADD CONSTRAINT "quote_requests_category_id_fkey" FOREIGN KEY ("category_id") REFERENCES "categories"("id") ON DELETE SET NULL ON UPDATE CASCADE;
 
-                
 ALTER TABLE "quote_response_attachments" ADD CONSTRAINT "quote_response_attachments_quote_response_id_fkey" FOREIGN KEY ("quote_response_id") REFERENCES "quote_responses"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
-                
 ALTER TABLE "chat_threads" ADD CONSTRAINT "chat_threads_quote_request_id_fkey" FOREIGN KEY ("quote_request_id") REFERENCES "quote_requests"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
-                
 ALTER TABLE "chat_threads" ADD CONSTRAINT "chat_threads_supplier_company_id_fkey" FOREIGN KEY ("supplier_company_id") REFERENCES "supplier_companies"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
-                
 ALTER TABLE "chat_messages" ADD CONSTRAINT "chat_messages_thread_id_fkey" FOREIGN KEY ("thread_id") REFERENCES "chat_threads"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
-                
 ALTER TABLE "chat_messages" ADD CONSTRAINT "chat_messages_sender_id_fkey" FOREIGN KEY ("sender_id") REFERENCES "users"("id") ON DELETE SET NULL ON UPDATE CASCADE;
 
-                
 ALTER TABLE "orders" ADD CONSTRAINT "orders_quote_request_id_fkey" FOREIGN KEY ("quote_request_id") REFERENCES "quote_requests"("id") ON DELETE SET NULL ON UPDATE CASCADE;
 
-                
 ALTER TABLE "orders" ADD CONSTRAINT "orders_quote_response_id_fkey" FOREIGN KEY ("quote_response_id") REFERENCES "quote_responses"("id") ON DELETE SET NULL ON UPDATE CASCADE;
 
-                
 ALTER TABLE "orders" ADD CONSTRAINT "orders_buyer_id_fkey" FOREIGN KEY ("buyer_id") REFERENCES "users"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
-                
 ALTER TABLE "order_items" ADD CONSTRAINT "order_items_product_id_fkey" FOREIGN KEY ("product_id") REFERENCES "products"("id") ON DELETE SET NULL ON UPDATE CASCADE;
 
-                
 ALTER TABLE "order_items" ADD CONSTRAINT "order_items_supplier_company_id_fkey" FOREIGN KEY ("supplier_company_id") REFERENCES "supplier_companies"("id") ON DELETE SET NULL ON UPDATE CASCADE;
 
-                
 ALTER TABLE "refund_requests" ADD CONSTRAINT "refund_requests_order_id_fkey" FOREIGN KEY ("order_id") REFERENCES "orders"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
-                
 ALTER TABLE "refund_requests" ADD CONSTRAINT "refund_requests_payment_id_fkey" FOREIGN KEY ("payment_id") REFERENCES "payments"("id") ON DELETE SET NULL ON UPDATE CASCADE;
 
-                
 ALTER TABLE "refund_requests" ADD CONSTRAINT "refund_requests_requester_id_fkey" FOREIGN KEY ("requester_id") REFERENCES "users"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
-                
 ALTER TABLE "subscriptions" ADD CONSTRAINT "subscriptions_supplier_company_id_fkey" FOREIGN KEY ("supplier_company_id") REFERENCES "supplier_companies"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
-                
 ALTER TABLE "subscription_payments" ADD CONSTRAINT "subscription_payments_subscription_id_fkey" FOREIGN KEY ("subscription_id") REFERENCES "subscriptions"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
-                
 ALTER TABLE "post_attachments" ADD CONSTRAINT "post_attachments_post_id_fkey" FOREIGN KEY ("post_id") REFERENCES "posts"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
-                
 ALTER TABLE "post_reactions" ADD CONSTRAINT "post_reactions_post_id_fkey" FOREIGN KEY ("post_id") REFERENCES "posts"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
-                
 ALTER TABLE "post_reactions" ADD CONSTRAINT "post_reactions_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "users"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
-                
 ALTER TABLE "comments" ADD CONSTRAINT "comments_parent_id_fkey" FOREIGN KEY ("parent_id") REFERENCES "comments"("id") ON DELETE SET NULL ON UPDATE CASCADE;
 
-                
 ALTER TABLE "comment_reactions" ADD CONSTRAINT "comment_reactions_comment_id_fkey" FOREIGN KEY ("comment_id") REFERENCES "comments"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
-                
 ALTER TABLE "comment_reactions" ADD CONSTRAINT "comment_reactions_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "users"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
-                
 ALTER TABLE "news_attachments" ADD CONSTRAINT "news_attachments_news_id_fkey" FOREIGN KEY ("news_id") REFERENCES "news"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 

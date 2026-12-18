@@ -74,9 +74,6 @@ export async function POST(req: Request) {
       },
       orderBy: { createdAt: "desc" },
     });
-                                                                           
-                                                                           
-                                                            
     const mode =
       subscription?.billingKeyEncrypted && subscription.status !== "CANCELLED"
         ? "REPLACE"

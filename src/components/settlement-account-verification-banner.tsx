@@ -54,10 +54,6 @@ const COPY: Record<
   },
 };
 
-   
-                                                                       
-                                                                          
-   
 export function SettlementAccountVerificationBanner({
   status,
 }: {

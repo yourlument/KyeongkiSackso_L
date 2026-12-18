@@ -1,12 +1,8 @@
-                                                                              
-                                                                       
 UPDATE "supplier_companies"
 SET "quote_seal_company_name" = REGEXP_REPLACE(BTRIM("name"), '[[:space:]]+', ' ', 'g')
 WHERE NULLIF(REGEXP_REPLACE(BTRIM("name"), '[[:space:]]+', ' ', 'g'), '') IS NOT NULL
   AND "quote_seal_company_name" IS DISTINCT FROM REGEXP_REPLACE(BTRIM("name"), '[[:space:]]+', ' ', 'g');
 
-                                                                              
-                                                                  
 CREATE OR REPLACE FUNCTION sync_supplier_quote_seal_company_name()
 RETURNS TRIGGER
 LANGUAGE plpgsql

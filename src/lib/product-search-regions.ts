@@ -8,14 +8,6 @@ export type ProductSearchRegionOptions = {
   sigunguBySido: Record<string, string[]>;
 };
 
-   
-                                                     
-  
-                                                                           
-                                                                             
-                                                                          
-                                                                  
-   
 const KOREA_SIGUNGU_BY_SIDO: Record<string, readonly string[]> = {
   "강원특별자치도": [
     "춘천시", "원주시", "강릉시", "동해시", "태백시", "속초시", "삼척시", "홍천군",
@@ -79,9 +71,6 @@ const KOREA_SIGUNGU_BY_SIDO: Record<string, readonly string[]> = {
   ],
 };
 
-                                                                                
-                                                                            
-                                                           
 const SIDO_ALIAS_TO_CANONICAL: Record<string, string> = {
   ...Object.fromEntries(Object.keys(KOREA_SIGUNGU_BY_SIDO).map((sido) => [sido, sido])),
   "강원도": "강원특별자치도",
@@ -129,11 +118,6 @@ function sigunguFromRemainder(sido: string, remainder: string): string {
   return matched?.[0] ?? normalizedWords(remainder)[0] ?? "";
 }
 
-   
-                                                                        
-                                                                         
-                                                         
-   
 export function parseProductSearchRegion(value: string | null | undefined): ProductSearchRegionSelection {
   const normalized = value?.trim().replace(/\s+/g, " ") ?? "";
   if (!normalized) return { sido: "", sigungu: "" };
@@ -153,11 +137,6 @@ export function parseProductSearchRegion(value: string | null | undefined): Prod
   return { sido, sigungu: sigunguFromRemainder(sido, remainder.join(" ")) };
 }
 
-   
-                                                                            
-                                                                         
-                                                             
-   
 export function productSearchRegionOptions(): ProductSearchRegionOptions {
   const sido = Object.keys(KOREA_SIGUNGU_BY_SIDO);
   return {
@@ -178,9 +157,6 @@ export function matchesProductSearchRegion(
   if (sido && parsed.sido !== sido) return false;
   if (!sigungu || parsed.sigungu === sigungu) return true;
 
-                                                                        
-                                                                           
-                                                          
   const parsedCompact = compact(parsed.sigungu);
   const selectedCompact = compact(sigungu);
   return parsedCompact.endsWith("시") && selectedCompact.startsWith(parsedCompact);

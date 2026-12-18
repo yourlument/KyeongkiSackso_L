@@ -81,7 +81,6 @@ function drawCompanyNameOnArc(doc: Doc, companyName: string, x: number, y: numbe
   });
 }
 
-                                                                                              
 export function drawQuoteCompanySeal(doc: Doc, companyName: string, x: number, y: number, height: number): void {
   const originalX = doc.x;
   const originalY = doc.y;

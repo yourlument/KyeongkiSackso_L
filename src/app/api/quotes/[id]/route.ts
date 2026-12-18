@@ -55,8 +55,6 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
         where: { id },
         data: { status: body.status as never },
       });
-                                                                           
-                                                                         
       if (body.status === "OPEN" && quote.status !== "OPEN") {
         await notifyQuoteRequestPublished(id, tx);
       }

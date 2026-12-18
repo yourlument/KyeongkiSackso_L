@@ -1,6 +1,3 @@
-                                                                                
-                                                                               
-                                                                    
 WITH demo_leaf(product_id, leaf_name) AS (
   VALUES
     ('demo-1', '레미콘'),

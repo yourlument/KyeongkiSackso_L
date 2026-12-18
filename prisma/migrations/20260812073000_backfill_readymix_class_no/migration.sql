@@ -1,7 +1,3 @@
-                                                                             
-                                                                          
-                                                                              
-                                                                
 UPDATE "nara_items"
 SET "class_no" = '3011150501'
 WHERE "nps_code" IN ('12203515', '12203516')

@@ -425,7 +425,6 @@ export function SealManagementTab({
             className="flex items-center justify-center"
             style={{ width: "220px", height: "220px", flex: "0 0 220px", borderRadius: "19.52px", border: "1px solid rgba(210,210,215,0.3)", background: "#FAFAFA", overflow: "hidden", padding: "19.52px" }}
           >
-            {                                                        }
             <img src={previewUrl} alt={`${seal.companyName} 직인`} style={{ width: "100%", height: "100%", objectFit: "contain" }} />
           </div>
 

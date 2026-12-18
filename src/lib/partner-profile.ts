@@ -48,10 +48,6 @@ export type PartnerProfileUpdate = {
 
 type PartnerProfilePersistenceClient = Pick<PrismaClient, "$transaction">;
 
-   
-                                                                              
-                                                                          
-   
 export async function savePartnerProfile(
   companyId: string,
   data: PartnerProfileUpdate,

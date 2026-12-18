@@ -66,8 +66,6 @@ export async function POST(req: Request) {
   });
 
   if (!getNiceAccountConfig().enabled) {
-                                                                              
-                                                                          
     await prisma.supplierCompany.update({
       where: { id: companyId },
       data: { bankOtpRequestedAt: new Date() },

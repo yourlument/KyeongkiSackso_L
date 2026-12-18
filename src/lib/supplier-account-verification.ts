@@ -30,11 +30,6 @@ type SettlementAccountVerificationInput = {
   pendingBankAccountHolder: string | null | undefined;
 };
 
-   
-                                                                           
-                                                                            
-                                                 
-   
 export function getSettlementAccountVerificationStatus(
   account: SettlementAccountVerificationInput,
   now = Date.now(),

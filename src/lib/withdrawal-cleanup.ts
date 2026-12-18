@@ -42,7 +42,6 @@ async function purgeWithdrawnUser(userId: string, now: Date): Promise<boolean> {
         position: null,
         supplierCompanyId: null,
         mustChangePassword: false,
-                                                                                        
         deletedAt: null,
       },
     });

@@ -1,6 +1,3 @@
-                                                                              
-                                                                           
-                
 ALTER TABLE "supplier_companies"
 ADD COLUMN IF NOT EXISTS "quote_seal_company_name" TEXT;
 

@@ -4,7 +4,6 @@ import type { NotificationType, PrismaClient } from "@prisma/client";
 export type NotificationCategory = "orderPayment" | "quoteNotice" | "delivery" | "marketing";
 
 export type NotificationInput = {
-                                                                                
   id?: string;
   userId: string;
   type: NotificationType;
@@ -107,9 +106,6 @@ export async function createNotifications(
       body: i.body ?? null,
       link: i.link ?? null,
     })),
-                                                                             
-                                                                           
-                                        
     skipDuplicates: true,
   });
 }

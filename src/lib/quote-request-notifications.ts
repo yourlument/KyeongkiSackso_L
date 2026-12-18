@@ -15,16 +15,9 @@ type QuoteNotificationClient = Pick<
 const ELIGIBLE_SUPPLIER = {
   approvalStatus: "APPROVED" as const,
   isRestricted: false,
-                                                                             
-                                                                           
   bankVerifiedAt: { not: null },
 };
 
-   
-                                                                             
-                                                                            
-                                              
-   
 export function quoteRequestNotificationId(
   quoteRequestId: string,
   userId: string,
@@ -55,14 +48,6 @@ async function descendantCategoryIds(
   return [...ids];
 }
 
-   
-                                                                      
-  
-                                                                             
-                                                                           
-                                                                              
-                                                        
-   
 export async function notifyQuoteRequestPublished(
   quoteRequestId: string,
   db: QuoteNotificationClient = prisma,
@@ -88,8 +73,6 @@ export async function notifyQuoteRequestPublished(
     const categoryIds = quote.categoryId
       ? await descendantCategoryIds(quote.categoryId, db)
       : [];
-                                                                        
-                                                                            
     if (categoryIds.length === 0 && !quote.npsCode) return;
 
     const products = await db.product.findMany({

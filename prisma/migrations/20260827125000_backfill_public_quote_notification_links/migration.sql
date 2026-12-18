@@ -1,6 +1,3 @@
-                                                                          
-                                                                        
-                                                                          
 UPDATE "notifications"
 SET "link" = '/quotes/' || split_part("link", 'request=', 2)
 WHERE "id" LIKE 'quote-request-published:%'

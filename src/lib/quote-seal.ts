@@ -1,7 +1,3 @@
-   
-                                                                          
-                                                                            
-   
 export const QUOTE_SEAL_RING_CENTER_X = 632;
 export const QUOTE_SEAL_RING_CENTER_Y = 626;
 export const QUOTE_SEAL_INNER_RING_RADIUS = 320;
@@ -34,10 +30,6 @@ export function getQuoteSealOccupiedArcLength(widths: number[], gap: number): nu
   return slotWidth * widths.length + gap * Math.max(0, widths.length - 1);
 }
 
-   
-                                                                           
-                                                                           
-   
 export function getQuoteSealCharacterAngles(widths: number[], gap: number, radius: number): number[] {
   if (widths.length === 0) return [];
   if (widths.length === 1) return [-Math.PI / 2];
@@ -46,10 +38,6 @@ export function getQuoteSealCharacterAngles(widths: number[], gap: number, radiu
   return widths.map((_, index) => first + step * index);
 }
 
-   
-                                                                        
-                                                                         
-   
 export function getQuoteSealTextLayout(companyName: string): QuoteSealTextLayout {
   const compact = companyName.replace(/\s+/g, "").trim() || "업체";
   const text = compact.replace(/[a-z]/g, (character) => character.toUpperCase());

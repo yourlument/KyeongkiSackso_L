@@ -38,7 +38,6 @@ function estimatedCharacterWidths(text: string, fontSize: number): number[] {
   });
 }
 
-                                                                               
 export function buildQuoteSealPreviewSvg(companyName: string): string {
   const layout = getQuoteSealTextLayout(companyName);
   const maxArcLength = layout.radius * (layout.maxArcDegrees * Math.PI / 180);

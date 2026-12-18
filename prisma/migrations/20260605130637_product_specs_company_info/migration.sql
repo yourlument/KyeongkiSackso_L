@@ -1,7 +1,5 @@
-             
 ALTER TABLE "products" ADD COLUMN     "specs" JSONB;
 
-             
 ALTER TABLE "supplier_companies" ADD COLUMN     "certifications" TEXT[] DEFAULT ARRAY[]::TEXT[],
 ADD COLUMN     "deal_count" INTEGER,
 ADD COLUMN     "description" TEXT,

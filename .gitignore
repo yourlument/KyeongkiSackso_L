@@ -1,0 +1,17 @@
+/node_modules
+/.pnp
+.pnp.*
+/.next/
+/out/
+/build
+next-env.d.ts
+*.tsbuildinfo
+.DS_Store
+*.log
+/storage/
+/backups/
+/.deploy/
+.env
+.env.*
+!.env.example
+!.env.production.example

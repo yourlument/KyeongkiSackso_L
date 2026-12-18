@@ -806,8 +806,6 @@ export async function chargeSubscription(
     }
   }
   const attempt = (existing?.attemptCount ?? 0) + 1;
-                                                                        
-                                                             
   const transactionId = createNicepayBillingTid(billingMid);
   const merchantOrderId = billingMoid(subscription.id, periodKey, attempt);
   const payment = await prisma.subscriptionPayment.upsert({

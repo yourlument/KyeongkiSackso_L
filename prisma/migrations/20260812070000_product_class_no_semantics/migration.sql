@@ -1,8 +1,3 @@
-                                                                          
-                                                                                
-                                                                                 
-                                                                              
-                                           
 UPDATE "products" AS product
 SET "nps_code" = item."class_no"
 FROM "nara_items" AS item

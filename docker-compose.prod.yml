@@ -1,0 +1,56 @@
+name: korlink
+
+services:
+  db:
+    image: postgres:16
+    container_name: korlink-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+    ports:
+      - "127.0.0.1:${DB_PORT}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+
+  web:
+    image: korlink-web:${APP_TAG}
+    container_name: korlink-web
+    network_mode: host
+    restart: unless-stopped
+    env_file:
+      - .env.production
+    volumes:
+      - ./storage:/app/storage
+    depends_on:
+      db:
+        condition: service_healthy
+    command: ["sh", "-c", "node_modules/.bin/next start -H 127.0.0.1 -p $${PORT:-3020}"]
+
+  subscription-renew:
+    image: korlink-web:${APP_TAG}
+    container_name: korlink-subscription-renew
+    network_mode: host
+    restart: unless-stopped
+    env_file:
+      - .env.production
+    depends_on:
+      - web
+    command:
+      - sh
+      - -c
+      - |
+        sleep 30
+        while true; do
+          node -e 'fetch("http://127.0.0.1:" + (process.env.PORT || "3020") + "/api/internal/subscriptions/renew", { method: "POST", headers: { Authorization: "Bearer " + (process.env.SUBSCRIPTION_CRON_TOKEN || "") } }).then(async (response) => { const body = await response.text(); if (!response.ok) throw new Error("HTTP " + response.status + " " + body); console.log(new Date().toISOString(), body); }).catch((error) => { console.error(new Date().toISOString(), error.message); process.exitCode = 1; })'
+          sleep 900
+        done
+
+volumes:
+  pgdata:

@@ -1,9 +1,6 @@
 ALTER TABLE "supplier_companies"
 ADD COLUMN IF NOT EXISTS "quote_seal_image_key" TEXT;
 
-                                                                           
-                                                                            
-                                                                          
 CREATE OR REPLACE FUNCTION sync_supplier_quote_seal_company_name()
 RETURNS TRIGGER
 LANGUAGE plpgsql

@@ -1,5 +1,3 @@
-                                                                           
-                                                                      
 WITH first_approved_names AS (
   SELECT DISTINCT ON (
     cert.supplier_company_id,
@@ -33,8 +31,6 @@ LEFT JOIN approved_marks
   ON approved_marks.supplier_company_id = submitted_companies.supplier_company_id
 WHERE company.id = submitted_companies.supplier_company_id;
 
-                                                                              
-                                                                     
 UPDATE products AS product
 SET badges = company.certifications
 FROM supplier_companies AS company
