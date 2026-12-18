@@ -2,6 +2,7 @@ import { timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
 import { runDueSubscriptionRenewals } from "@/lib/subscription-billing";
 import { purgeExpiredWithdrawnUsers } from "@/lib/withdrawal-cleanup";
+import { purgeExpiredRateLimits } from "@/lib/rate-limit";
 
 export const dynamic = "force-dynamic";
 
@@ -19,6 +20,7 @@ export async function POST(req: Request) {
   const [subscriptions, withdrawals] = await Promise.all([
     runDueSubscriptionRenewals(),
     purgeExpiredWithdrawnUsers(),
+    purgeExpiredRateLimits(),
   ]);
   return NextResponse.json({ ok: true, ...subscriptions, withdrawnPurged: withdrawals.purged });
 }

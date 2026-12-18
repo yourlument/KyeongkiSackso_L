@@ -1,25 +1,23 @@
-import { withRedis } from "./redis";
+import { createHash } from "node:crypto";
+import { prisma } from "./db";
 
-const K = (key: string) => `rl:${key}`;
+const hashKey = (key: string) => createHash("sha256").update(key).digest("hex");
 
-export async function rlCount(key: string): Promise<number> {
-  return withRedis(async (r) => {
-    const v = await r.get(K(key));
-    return v ? parseInt(v, 10) : 0;
-  }, 0);
+export async function rlHit(key: string, windowSec: number): Promise<number> {
+  const rows = await prisma.$queryRaw<{ count: number }[]>`
+    INSERT INTO "rate_limits" ("key", "count", "expires_at")
+    VALUES (${hashKey(key)}, 1, now() + make_interval(secs => ${windowSec}::double precision))
+    ON CONFLICT ("key") DO UPDATE SET
+      "count" = CASE WHEN "rate_limits"."expires_at" <= now() THEN 1 ELSE "rate_limits"."count" + 1 END,
+      "expires_at" = CASE WHEN "rate_limits"."expires_at" <= now() THEN EXCLUDED."expires_at" ELSE "rate_limits"."expires_at" END
+    RETURNING "count"`;
+  return rows[0].count;
 }
 
-export async function rlIncr(key: string, windowSec: number): Promise<void> {
-  await withRedis(async (r) => {
-    const n = await r.incr(K(key));
-    if (n === 1) await r.expire(K(key), windowSec);
-    return null;
-  }, null);
+export async function rlReset(...keys: string[]): Promise<void> {
+  await prisma.rateLimit.deleteMany({ where: { key: { in: keys.map(hashKey) } } });
 }
 
-export async function rlReset(key: string): Promise<void> {
-  await withRedis(async (r) => {
-    await r.del(K(key));
-    return null;
-  }, null);
+export async function purgeExpiredRateLimits(): Promise<void> {
+  await prisma.rateLimit.deleteMany({ where: { expiresAt: { lte: new Date() } } });
 }

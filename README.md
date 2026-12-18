@@ -74,7 +74,7 @@ sudo ./scripts/ssl-setup.sh admin@example.com korlink.biz www.korlink.biz
 
 ### 정기 작업
 
-- 이용권 정기결제와 탈퇴 회원 정리: `korlink-subscription-renew` 컨테이너가 15분마다 자동으로 실행합니다.
+- 이용권 정기결제, 탈퇴 회원 정리, 지난 시도 횟수 기록 삭제: `korlink-subscription-renew` 컨테이너가 15분마다 자동으로 실행합니다.
 - 나라장터 물품 목록 갱신(선택): 서버 crontab에 등록합니다.
 
 ```bash
@@ -123,11 +123,11 @@ sudo ./scripts/ssl-setup.sh admin@example.com korlink.biz www.korlink.biz
 
 | 이름 | 설명 |
 | --- | --- |
-| `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_FROM`, `SMTP_PASS` | 메일 발송(임시 비밀번호 등). Gmail은 앱 비밀번호를 넣습니다 |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_FROM`, `SMTP_PASS` | 메일 발송. **비워 두면 회원이 비밀번호를 재설정할 수 없습니다**(7장). Gmail은 앱 비밀번호를 넣습니다 |
 | `NARA_SERVICE_KEY`, `NARA_API_URL`, `NARA_SYNC_TOKEN` | 조달청 나라장터 물품 검색. 공공데이터포털에서 발급 |
 | `NTS_API_KEY`, `NTS_API_URL` | 국세청 사업자 상태 확인. 공공데이터포털에서 발급 |
 | `OPENAI_API_KEY`, `OPENAI_IMAGE_MODEL`, `OPENAI_IMAGE_SIZE` | 상품 상세 이미지 자동 제작. 장당 요금이 나옵니다 |
-| `REDIS_URL` | 로그인 시도 제한과 캐시. 비워 두면 이 두 기능 없이 동작합니다 |
+| `REDIS_URL` | 캐시(선택). 비워 두면 캐시 없이 동작합니다 |
 | `NEXT_PUBLIC_KAKAO_CHANNEL_URL` | 카카오톡 상담 버튼 주소. 빌드할 때 값이 들어가므로 `Dockerfile` 의 빌드 단계에 `ENV` 로 넣고 다시 배포합니다 |
 | `ALLOW_INSECURE_COOKIE` | HTTPS 없이 시험할 때만 `1`. 운영에서는 넣지 않습니다 |
 
@@ -167,6 +167,33 @@ pnpm dev
 | `DATA_ENC_KEY (hex 64자) 환경변수가 필요합니다.` | `.env.production` 의 `DATA_ENC_KEY` 가 16진수 64자인지 확인 |
 | 이름이나 전화번호가 비어 보임 | DB를 만든 때와 `DATA_ENC_KEY` 가 다름 |
 | 로그인해도 바로 풀림 | HTTPS로 접속했는지 확인 |
+| 비밀번호 재설정에서 "메일을 보내지 못했습니다"가 나옴 | `.env.production` 의 `SMTP_*` 값 확인. 이때 기존 비밀번호는 바뀌지 않습니다 |
 | 업로드한 파일이 안 보임 | `STORAGE_DRIVER` 와 저장소 값 확인. S3는 EC2 역할 또는 키의 읽기·쓰기 권한 확인 |
 | 인증서 발급 실패 | 도메인이 새 서버 IP를 가리키는지, 80 포트가 열려 있는지 확인 |
 | DB 비밀번호를 바꿨는데 접속 안 됨 | DB 비밀번호는 처음 만들 때만 적용됨. `docker exec -it korlink-db psql -U 사용자 -d DB이름` 에서 `ALTER USER` 로 같이 변경 |
+
+## 7. 보안 참고
+
+### 비밀번호 재설정은 메일이 있어야 합니다
+
+임시 비밀번호는 가입 이메일로만 보내고 화면에는 보여 주지 않습니다. 메일 서버가 메일을 받아 준 뒤에만 비밀번호가 바뀝니다. **새 서버를 열기 전에 `SMTP_*` 값을 넣고, 시험 계정으로 비밀번호 재설정 메일이 오는지 꼭 확인해 주세요.**
+
+### 시도 횟수 제한
+
+횟수는 DB의 `rate_limits` 테이블에 셉니다. Redis는 필요 없습니다.
+
+| 기능 | 제한 |
+| --- | --- |
+| 로그인 | 10분 동안 같은 접속 주소에서 한 계정에 10번, 접속 주소와 관계없이 한 계정에 50번. 로그인에 성공하면 다시 0부터 셉니다 |
+| 비밀번호 재설정 | 1시간 동안 한 이메일에 5번, 한 접속 주소에서 30번 |
+
+접속 주소는 nginx가 `X-Forwarded-For` 의 맨 뒤에 붙인 값을 씁니다. nginx 앞에 Cloudflare 같은 프록시를 더 두면 `src/lib/client-ip.ts` 를 그 구성에 맞게 고쳐야 합니다.
+
+### 아직 고치지 않은 점
+
+| 내용 | 위치 |
+| --- | --- |
+| 업로드한 파일은 주소를 아는 사람이면 로그인 없이 열 수 있습니다. 사업자등록증, 통장 사본도 포함됩니다. 주소는 추측하기 어려운 무작위 값입니다 | `src/app/api/files` |
+| `/report` 화면은 로그인하지 않아도 최근 정보공유 글을 보여 줍니다. 정보공유는 원래 공무원과 관리자만 보는 게시판입니다 | `src/app/report` |
+| `/milestone` 화면(개발 일정)은 로그인 없이 열립니다. 필요 없으면 지워도 됩니다 | `src/app/milestone` |
+| 시험용 사업자번호 하나가 국세청 확인 없이 통과합니다. 실제 서비스를 시작하기 전에 빼는 것이 좋습니다 | `src/lib/nts.ts` 의 `TEST_BIZ_NO` |

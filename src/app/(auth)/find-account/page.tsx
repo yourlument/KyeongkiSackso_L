@@ -292,11 +292,11 @@ function ResetPwForm() {
 
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
-  const [tempPassword, setTempPassword] = useState<string | null>(null);
+  const [sent, setSent] = useState(false);
 
   function reset() {
     setErrorMsg(null);
-    setTempPassword(null);
+    setSent(false);
   }
 
   async function onSubmit(e: React.FormEvent) {
@@ -318,7 +318,7 @@ function ResetPwForm() {
         setErrorMsg(data.message ?? "입력한 정보가 일치하지 않습니다.");
         return;
       }
-      setTempPassword(data.tempPassword);
+      setSent(true);
     } catch {
       setErrorMsg("입력한 정보가 일치하지 않습니다.");
     } finally {
@@ -400,13 +400,13 @@ function ResetPwForm() {
 
       {errorMsg && <ErrorBanner message={errorMsg} />}
 
-      {tempPassword && (
+      {sent && (
         <div className="mt-[14.64px] rounded-[14.64px] border border-[#1E3A5F33] bg-[#1E3A5F0D] p-[20.52px] text-center">
           <p className="text-[12px] font-normal leading-[22px] tracking-[-0.18px] text-ink/50">
             임시 비밀번호가 발급되었습니다
           </p>
-          <p className="mt-[9.76px] text-[20px] font-bold leading-[36px] tracking-[1px] text-navy">
-            {tempPassword}
+          <p className="mt-[9.76px] text-[14px] font-bold leading-[24px] text-navy">
+            가입 이메일로 임시 비밀번호를 보냈습니다.
           </p>
           <p className="mt-[9.76px] text-[11px] font-normal leading-[20px] tracking-[-0.165px] text-ink/40">
             로그인 후 반드시 비밀번호를 변경해주세요.

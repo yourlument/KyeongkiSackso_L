@@ -5,6 +5,12 @@ import { prisma } from "@/lib/db";
 import { hashPassword } from "@/lib/auth/password";
 import { sendMail } from "@/lib/mail";
 import { decrypt } from "@/lib/crypto/pii";
+import { clientIp } from "@/lib/client-ip";
+import { rlHit } from "@/lib/rate-limit";
+
+const RESET_WINDOW_SEC = 60 * 60;
+const RESET_MAX_PER_ACCOUNT = 5;
+const RESET_MAX_PER_CLIENT = 30;
 
 function tempPasswordEmail(tempPassword: string): { subject: string; html: string } {
   return {
@@ -36,6 +42,8 @@ const supplierSchema = z.object({
 const resetSchema = z.discriminatedUnion("portal", [officialSchema, supplierSchema]);
 
 const MISMATCH = "입력한 정보가 일치하지 않습니다.";
+const TOO_MANY = "요청이 많습니다. 잠시 후 다시 시도해 주세요.";
+const MAIL_FAILED = "메일을 보내지 못했습니다. 잠시 후 다시 시도해 주세요.";
 
 function generateTempPassword(): string {
   const token = randomBytes(8).toString("base64").replace(/[^A-Za-z0-9]/g, "");
@@ -50,6 +58,14 @@ export async function POST(req: Request) {
   }
 
   const data = parsed.data;
+
+  if (
+    (await rlHit(`reset:ip:${clientIp(req.headers)}`, RESET_WINDOW_SEC)) > RESET_MAX_PER_CLIENT ||
+    (await rlHit(`reset:${data.email.trim().toLowerCase()}`, RESET_WINDOW_SEC)) > RESET_MAX_PER_ACCOUNT
+  ) {
+    return NextResponse.json({ message: TOO_MANY }, { status: 429 });
+  }
+
   const user = await prisma.user.findUnique({
     where: { email: data.email },
     include: { organization: true, supplierCompany: true },
@@ -73,13 +89,15 @@ export async function POST(req: Request) {
   }
 
   const tempPassword = generateTempPassword();
-  await prisma.user.update({
-    where: { id: user.id },
-    data: { passwordHash: await hashPassword(tempPassword) },
-  });
+  const passwordHash = await hashPassword(tempPassword);
 
   const mail = tempPasswordEmail(tempPassword);
   const sent = await sendMail({ to: user.email, subject: mail.subject, html: mail.html });
+  if (!sent.ok) {
+    return NextResponse.json({ message: MAIL_FAILED }, { status: 503 });
+  }
 
-  return NextResponse.json({ tempPassword, emailSent: sent.ok });
+  await prisma.user.update({ where: { id: user.id }, data: { passwordHash } });
+
+  return NextResponse.json({ ok: true });
 }

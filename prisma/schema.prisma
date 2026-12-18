@@ -1212,3 +1212,12 @@ model Inquiry {
   @@index([status])
   @@map("inquiries")
 }
+
+model RateLimit {
+  key       String   @id
+  count     Int
+  expiresAt DateTime @map("expires_at") @db.Timestamptz(3)
+
+  @@index([expiresAt])
+  @@map("rate_limits")
+}
